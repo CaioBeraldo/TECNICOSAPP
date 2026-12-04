@@ -1,0 +1,134 @@
+================================================================
+ GESTÃO DE ATENDIMENTOS UNITECH — DEPLOY EM SERVIDOR LINUX
+ Frontend estático (Vite build) + PM2 + Nginx + domínio próprio
+================================================================
+
+Backend (Supabase / Lovable Cloud) continua na nuvem — você só
+está hospedando o FRONT no seu servidor.
+
+----------------------------------------------------------------
+1. PRÉ-REQUISITOS NO SERVIDOR (Ubuntu/Debian)
+----------------------------------------------------------------
+sudo apt update && sudo apt upgrade -y
+sudo apt install -y curl git nginx ufw
+
+# Node.js 20 LTS
+curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
+sudo apt install -y nodejs
+
+# PM2 e serve (servidor estático com fallback SPA)
+sudo npm install -g pm2 serve
+
+----------------------------------------------------------------
+2. CLONAR O PROJETO
+----------------------------------------------------------------
+cd /var/www
+sudo git clone <URL_DO_SEU_REPO> unitech
+sudo chown -R $USER:$USER /var/www/unitech
+cd /var/www/unitech
+
+----------------------------------------------------------------
+3. VARIÁVEIS DE AMBIENTE (.env)
+----------------------------------------------------------------
+Crie o arquivo .env na raiz com o conteúdo (já existe no projeto Lovable):
+
+VITE_SUPABASE_PROJECT_ID="xxtywruvweqquhobiuvr"
+VITE_SUPABASE_PUBLISHABLE_KEY="<sua chave anon>"
+VITE_SUPABASE_URL="https://xxtywruvweqquhobiuvr.supabase.co"
+
+----------------------------------------------------------------
+4. INSTALAR E BUILDAR
+----------------------------------------------------------------
+npm install
+npm run build
+# Saída: pasta /var/www/unitech/dist
+
+----------------------------------------------------------------
+5. SUBIR COM PM2
+----------------------------------------------------------------
+pm2 start ecosystem.config.cjs
+pm2 save
+pm2 startup systemd -u $USER --hp $HOME
+# Execute o comando que o PM2 imprimir (sudo env PATH=... pm2 startup ...)
+
+Comandos úteis:
+  pm2 status
+  pm2 logs unitech-frontend
+  pm2 restart unitech-frontend
+  pm2 stop unitech-frontend
+
+A app ficará rodando em: http://127.0.0.1:3000
+
+----------------------------------------------------------------
+6. NGINX COMO REVERSE PROXY (com seu domínio)
+----------------------------------------------------------------
+sudo nano /etc/nginx/sites-available/unitech
+
+Cole:
+
+server {
+    listen 80;
+    server_name SEU-DOMINIO.com.br www.SEU-DOMINIO.com.br;
+
+    client_max_body_size 50M;
+
+    location / {
+        proxy_pass http://127.0.0.1:3000;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+    }
+}
+
+Ative:
+sudo ln -s /etc/nginx/sites-available/unitech /etc/nginx/sites-enabled/
+sudo nginx -t
+sudo systemctl reload nginx
+
+----------------------------------------------------------------
+7. HTTPS (Let's Encrypt)
+----------------------------------------------------------------
+sudo apt install -y certbot python3-certbot-nginx
+sudo certbot --nginx -d SEU-DOMINIO.com.br -d www.SEU-DOMINIO.com.br
+# Renovação automática já fica configurada via systemd timer.
+
+----------------------------------------------------------------
+8. FIREWALL
+----------------------------------------------------------------
+sudo ufw allow OpenSSH
+sudo ufw allow 'Nginx Full'
+sudo ufw enable
+
+----------------------------------------------------------------
+9. APONTAR O DNS DO DOMÍNIO
+----------------------------------------------------------------
+No seu provedor de DNS, crie:
+  A    @     -> IP_DO_SEU_SERVIDOR
+  A    www   -> IP_DO_SEU_SERVIDOR
+
+----------------------------------------------------------------
+10. ATUALIZAÇÕES FUTURAS
+----------------------------------------------------------------
+cd /var/www/unitech
+git pull
+npm install
+npm run build
+pm2 restart unitech-frontend
+
+----------------------------------------------------------------
+OBSERVAÇÕES IMPORTANTES
+----------------------------------------------------------------
+- Como é uma SPA (React Router), o `serve -s` já trata o fallback
+  para index.html — refresh em qualquer rota funciona.
+- O Service Worker (PWA) só ativa em HTTPS — finalize o passo 7.
+- O backend (auth, banco, storage, edge functions) continua no
+  Lovable Cloud (Supabase). Nada precisa ser hospedado localmente.
+- Edge Functions continuam sendo deployadas pelo Lovable.
+- Para mudar o domínio do backend NÃO mude — mantenha o Supabase
+  URL apontando para xxtywruvweqquhobiuvr.supabase.co.
+
+================================================================

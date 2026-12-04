@@ -1,0 +1,1 @@
+ALTER TABLE public.service_records ADD COLUMN equipment_type text NOT NULL DEFAULT 'impressora';

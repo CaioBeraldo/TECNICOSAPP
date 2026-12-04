@@ -1,0 +1,228 @@
+#lovable-badge {
+  display: none !important;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@layer base {
+  :root {
+    --background: 220 20% 97%;
+    --foreground: 220 25% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 25% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 25% 10%;
+
+    --primary: 215 80% 48%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 14% 92%;
+    --secondary-foreground: 220 25% 20%;
+
+    --muted: 220 14% 94%;
+    --muted-foreground: 220 10% 46%;
+
+    --accent: 160 60% 42%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 13% 88%;
+    --input: 220 13% 88%;
+    --ring: 215 80% 48%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+
+    /* Custom tokens */
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+    --success: 160 60% 42%;
+    --success-foreground: 0 0% 100%;
+    --manufacturer: 215 80% 48%;
+    --manufacturer-foreground: 0 0% 100%;
+    --manufacturer-hover: 215 80% 42%;
+    --surface-elevated: 0 0% 100%;
+    --surface-sunken: 220 20% 95%;
+    --jarvis-core: 190 90% 50%;
+    --jarvis-glow: 200 100% 60%;
+  }
+
+  .dark {
+    --background: 220 25% 8%;
+    --foreground: 220 15% 92%;
+
+    --card: 220 25% 12%;
+    --card-foreground: 220 15% 92%;
+
+    --popover: 220 25% 12%;
+    --popover-foreground: 220 15% 92%;
+
+    --primary: 215 80% 55%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 20% 18%;
+    --secondary-foreground: 220 15% 85%;
+
+    --muted: 220 20% 16%;
+    --muted-foreground: 220 10% 55%;
+
+    --accent: 160 60% 45%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 220 20% 20%;
+    --input: 220 20% 20%;
+    --ring: 215 80% 55%;
+
+    --sidebar-background: 220 25% 10%;
+    --sidebar-foreground: 220 15% 85%;
+    --sidebar-primary: 215 80% 55%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 20% 16%;
+    --sidebar-accent-foreground: 220 15% 85%;
+    --sidebar-border: 220 20% 18%;
+    --sidebar-ring: 215 80% 55%;
+
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+    --success: 160 60% 45%;
+    --success-foreground: 0 0% 100%;
+    --manufacturer: 215 80% 55%;
+    --manufacturer-foreground: 0 0% 100%;
+    --manufacturer-hover: 215 80% 48%;
+    --surface-elevated: 220 25% 14%;
+    --surface-sunken: 220 25% 6%;
+    --jarvis-core: 190 90% 55%;
+    --jarvis-glow: 200 100% 65%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Inter', system-ui, sans-serif;
+    @apply font-bold tracking-tight;
+  }
+
+  code, .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+@layer utilities {
+  .touch-target {
+    @apply min-h-[48px] min-w-[48px];
+  }
+
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom, 16px);
+  }
+
+  .safe-top {
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+}
+
+/* JARVIS Theme */
+.jarvis-container {
+  background: linear-gradient(180deg, hsl(var(--card)), hsl(var(--background)));
+  border: 1px solid hsl(var(--jarvis-core) / 0.15);
+  box-shadow: 0 0 30px hsl(var(--jarvis-core) / 0.05), inset 0 1px 0 hsl(var(--jarvis-core) / 0.1);
+}
+
+.jarvis-user-msg {
+  background: linear-gradient(135deg, hsl(var(--jarvis-core)), hsl(var(--jarvis-glow)));
+  box-shadow: 0 2px 12px hsl(var(--jarvis-core) / 0.3);
+}
+
+.jarvis-assistant-msg {
+  background: hsl(var(--jarvis-core) / 0.06);
+  border: 1px solid hsl(var(--jarvis-core) / 0.12);
+  color: hsl(var(--card-foreground));
+}
+
+.jarvis-input {
+  background: hsl(var(--jarvis-core) / 0.04);
+  border: 1.5px solid hsl(var(--jarvis-core) / 0.15);
+  color: hsl(var(--card-foreground));
+  font-family: 'JetBrains Mono', monospace;
+}
+.jarvis-input:focus {
+  border-color: hsl(var(--jarvis-core) / 0.5);
+  box-shadow: 0 0 12px hsl(var(--jarvis-core) / 0.15);
+}
+
+.jarvis-send-btn {
+  background: linear-gradient(135deg, hsl(var(--jarvis-core)), hsl(var(--jarvis-glow)));
+  color: hsl(0 0% 100%);
+  box-shadow: 0 2px 8px hsl(var(--jarvis-core) / 0.3);
+}
+.jarvis-send-btn:hover:not(:disabled) {
+  box-shadow: 0 4px 16px hsl(var(--jarvis-core) / 0.5);
+  transform: translateY(-1px);
+}
+
+.jarvis-idle-glow {
+  background: hsl(var(--jarvis-core) / 0.08);
+  border: 1px solid hsl(var(--jarvis-core) / 0.2);
+  box-shadow: 0 0 20px hsl(var(--jarvis-core) / 0.15);
+  animation: jarvis-breathe 3s ease-in-out infinite;
+}
+
+@keyframes jarvis-breathe {
+  0%, 100% { box-shadow: 0 0 20px hsl(var(--jarvis-core) / 0.15); }
+  50% { box-shadow: 0 0 35px hsl(var(--jarvis-core) / 0.3); }
+}
+
+.jarvis-pulse {
+  animation: jarvis-breathe 1.5s ease-in-out infinite;
+}
+
+.jarvis-prose h1, .jarvis-prose h2, .jarvis-prose h3 {
+  color: hsl(var(--jarvis-core));
+  font-family: 'JetBrains Mono', monospace;
+}
+.jarvis-prose strong {
+  color: hsl(var(--jarvis-core));
+}
+.jarvis-prose code {
+  background: hsl(var(--jarvis-core) / 0.1);
+  padding: 0.15em 0.4em;
+  border-radius: 4px;
+  font-size: 0.85em;
+}
+.jarvis-prose ul, .jarvis-prose ol {
+  margin: 0.3em 0;
+}
+.jarvis-prose p {
+  margin: 0.3em 0;
+}
